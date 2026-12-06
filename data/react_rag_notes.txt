@@ -1,0 +1,21 @@
+ReAct Pattern
+
+ReAct stands for Reasoning and Acting. It is a prompting pattern for large language models where the model alternates between thinking about a problem and taking actions with tools. Each cycle has three parts: a Thought, where the model reasons about what it knows and what it still needs; an Action, where it calls a tool such as a search engine, calculator or retriever; and an Observation, which is the result returned by the tool. The observation is added to the conversation and the model reasons again. The loop continues until the model has enough information to give a final answer.
+
+ReAct was introduced in the 2022 paper "ReAct: Synergizing Reasoning and Acting in Language Models" by Yao et al. The main benefit is that reasoning helps the model plan which action to take next, while actions let it gather fresh facts instead of relying only on what it memorised during training. This reduces hallucination and makes the agent's steps easy to inspect.
+
+Retrieval-Augmented Generation (RAG)
+
+RAG is a technique that combines information retrieval with text generation. Documents are first split into chunks, each chunk is converted into a vector using an embedding model, and the vectors are stored in a vector database. At question time the question is embedded too, the most similar chunks are retrieved with similarity search, and those chunks are passed to the language model as context so it can answer using up to date and private information.
+
+Important RAG settings include chunk size, chunk overlap and top k. Chunk size controls how much text goes into one chunk. Chunk overlap repeats some characters between neighbouring chunks so that a sentence is not cut in half. Top k is the number of chunks returned by the retriever for each search.
+
+Agentic RAG
+
+In classic RAG, retrieval happens exactly once before generation. In agentic RAG the retriever is given to the model as a tool, so the model decides when to search, what query to use and whether to search again after reading the results. Combining ReAct with RAG means the agent can break a complex question into smaller searches, rephrase a query when the first results are not useful, and skip retrieval entirely for small talk.
+
+LangGraph
+
+LangGraph is a library from LangChain for building stateful, multi-step applications with language models as graphs. A graph has a state, nodes and edges. The state is a shared data structure, often a list of messages, that every node can read and update. Nodes are Python functions that do work, such as calling the language model or running a tool. Edges connect nodes, and conditional edges choose the next node based on the current state.
+
+A ReAct agent in LangGraph usually has two nodes: a reason node that calls the language model with the tools bound to it, and an act node (a ToolNode) that executes the tool calls the model requested. A conditional edge after the reason node checks whether the last message contains tool calls. If it does, the graph moves to the act node, and the act node always goes back to the reason node. If there are no tool calls the graph ends. A checkpointer such as MemorySaver saves the state after every step so the agent can remember earlier turns of the conversation using a thread id.

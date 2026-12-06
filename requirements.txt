@@ -1,0 +1,14 @@
+langgraph
+langchain-core
+langchain-google-genai
+langchain-community
+langchain-text-splitters
+langchain-chroma
+pypdf
+beautifulsoup4
+python-dotenv
+faiss-cpu
+chromadb
+sentence-transformers
+langchain-huggingface
+pydantic

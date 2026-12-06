@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# secrets + local vector store
+.env
+chroma_db/
+faiss_store/
+
+# your own documents (only the sample notes are pushed)
+data/*.pdf
